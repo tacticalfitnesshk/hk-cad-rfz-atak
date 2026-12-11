@@ -1,0 +1,9 @@
+-dontskipnonpubliclibraryclasses
+-dontshrink
+-dontoptimize
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+-keep class hk.cad.rfz.atak.plugin.RfzPluginLifecycle { *; }
+-keep class hk.cad.rfz.atak.RfzMapComponent { *; }
+-keep class * implements gov.tak.api.plugin.IPlugin { *; }
+-keep class * extends com.atak.plugins.impl.AbstractPlugin { *; }

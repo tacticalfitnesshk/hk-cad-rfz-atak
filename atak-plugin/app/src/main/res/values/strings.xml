@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HK CAD RFZ</string>
+    <string name="app_desc">Automatically fetches and displays daily Hong Kong CAD eSUA Restricted Flying Zones (RFZ) and Authorized Zones (AZ) in ATAK.</string>
+    <string name="panel_title">HK CAD Drone RFZ</string>
+    <string name="btn_refresh">Refresh RFZ Now</string>
+    <string name="btn_reset_url">Reset Default URL</string>
+    <string name="label_status">Status</string>
+    <string name="label_cad_date">CAD Data Date (HKT)</string>
+    <string name="label_zones">Zones Loaded</string>
+    <string name="label_last_sync">Last Sync</string>
+    <string name="label_feed_url">Permanent KMZ Feed URL</string>
+    <string name="hint_overlay">Tip: Toggle RFZ (red) and AZ (amber) independently under ATAK Overlay Manager -> KML.</string>
+</resources>

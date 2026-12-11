@@ -1,0 +1,83 @@
+name: Daily HK CAD RFZ Sync
+
+on:
+  schedule:
+    # 22:00 UTC = 06:00 HKT (Asia/Hong_Kong, UTC+8, no DST)
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      date_hkt:
+        description: 'Optional HKT date override (YYYY-MM-DD). Leave blank for today HKT.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rfz-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-rfz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s scripts -v
+
+      - name: Fetch latest HK CAD RFZ/AZ and update KML/KMZ
+        env:
+          DATE_OVERRIDE: ${{ github.event.inputs.date_hkt }}
+        run: |
+          if [ -n "$DATE_OVERRIDE" ]; then
+            python3 scripts/fetch_rfz.py --out-dir . --prune-days 30 --date "$DATE_OVERRIDE"
+          else
+            python3 scripts/fetch_rfz.py --out-dir . --prune-days 30
+          fi
+
+      - name: Verify generated KML, KMZ, and status.json
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          status = json.loads(Path("latest/status.json").read_text(encoding="utf-8"))
+          assert status["total_zones"] > 0, "Expected at least 1 zone"
+
+          kml_bytes = Path("latest/HK_RFZ_Latest.kml").read_bytes()
+          assert b"th:attr" not in kml_bytes, "Found invalid th:attr in KML"
+          ET.fromstring(kml_bytes)
+
+          with zipfile.ZipFile("latest/HK_RFZ_Latest.kmz", "r") as zf:
+              assert zf.testzip() is None, "Corrupt KMZ"
+              doc = zf.read("doc.kml")
+              ET.fromstring(doc)
+              assert doc == kml_bytes, "KMZ doc.kml does not match HK_RFZ_Latest.kml"
+
+          print(f"Verified OK: {status['cad_date_hkt']} HKT, RFZ={status['rfz_count']}, AZ={status['az_count']}")
+          PY
+
+      - name: Commit and push updated RFZ files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest/ archive/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          CAD_DATE=$(python3 -c 'import json; print(json.load(open("latest/status.json"))["cad_date_hkt"])')
+          RFZ_CNT=$(python3 -c 'import json; print(json.load(open("latest/status.json"))["rfz_count"])')
+          AZ_CNT=$(python3 -c 'import json; print(json.load(open("latest/status.json"))["az_count"])')
+          git commit -m "chore(rfz): sync HK CAD eSUA ${CAD_DATE} HKT (RFZ:${RFZ_CNT} AZ:${AZ_CNT})"
+          git push

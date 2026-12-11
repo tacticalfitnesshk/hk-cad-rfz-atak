@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Android / Gradle / ATAK SDK local secrets
+atak-plugin/.gradle/
+atak-plugin/.idea/
+atak-plugin/local.properties
+atak-plugin/build/
+atak-plugin/app/build/
+atak-plugin/*.jks
+atak-plugin/*.keystore
+atak-plugin/atak-sdk/

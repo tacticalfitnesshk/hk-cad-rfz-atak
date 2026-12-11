@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>HK CAD Drone RFZ (Live Auto-Updating)</name>
+    <description>Live KML NetworkLink pointing to daily Hong Kong CAD eSUA Restricted Flying Zones (RFZ) and Authorized Zones (AZ), updated daily at 06:00 HKT via GitHub Actions.</description>
+    <NetworkLink>
+      <name>HK CAD Daily RFZ &amp; AZ</name>
+      <visibility>1</visibility>
+      <open>0</open>
+      <refreshVisibility>0</refreshVisibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://raw.githubusercontent.com/tacticalfitnesshk/hk-cad-rfz-atak/main/latest/HK_RFZ_Latest.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>21600</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Document>
+</kml>
