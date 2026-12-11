@@ -48,17 +48,17 @@
         android:textColor="#8BC34A"
         android:textSize="12sp" />
 
-    <!-- Toggle & action controls -->
+    <!-- Layer & refresh controls -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingBottom="8dp">
+        android:paddingBottom="6dp">
 
         <Button
             android:id="@+id/btn_toggle_rfz"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="36dp"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="#B71C1C"
@@ -70,7 +70,7 @@
         <Button
             android:id="@+id/btn_toggle_az"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="36dp"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="#B26A00"
@@ -82,7 +82,7 @@
         <Button
             android:id="@+id/btn_fit_hk"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="36dp"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="#1E293B"
@@ -93,7 +93,7 @@
         <Button
             android:id="@+id/btn_refresh"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="36dp"
             android:layout_weight="1"
             android:background="#0F766E"
             android:text="Refresh"
@@ -102,7 +102,48 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Selected zone detail box -->
+    <!-- Native ATAK GeoFence bulk toggle & config row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btn_geofence_all"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1.8"
+            android:background="#334155"
+            android:text="Geofence RFZ: OFF"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_gf_trigger"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="#1E293B"
+            android:text="Trig: Entry"
+            android:textColor="#E2E8F0"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_gf_monitor"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:background="#1E293B"
+            android:text="Watch: All"
+            android:textColor="#E2E8F0"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Selected zone detail box with per-zone geofence controls -->
     <LinearLayout
         android:id="@+id/card_selected"
         android:layout_width="match_parent"
@@ -126,8 +167,37 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="4dp"
+            android:paddingBottom="8dp"
             android:textColor="#CBD5E1"
             android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_selected_geofence"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#334155"
+                android:text="Zone Geofence: OFF"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_selected_gf_settings"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:text="ATAK Geofence..."
+                android:textColor="#E2E8F0"
+                android:textSize="11sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Search filter -->

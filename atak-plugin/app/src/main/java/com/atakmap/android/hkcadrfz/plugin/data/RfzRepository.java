@@ -26,8 +26,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -275,6 +277,7 @@ public final class RfzRepository {
         List<GeoPoint[]> polygons = null;
 
         int index = 0;
+        Map<String, Integer> nameCounts = new HashMap<>();
         int event = parser.getEventType();
         while (event != XmlPullParser.END_DOCUMENT) {
             if (event == XmlPullParser.START_TAG) {
@@ -330,8 +333,13 @@ public final class RfzRepository {
                 } else if ("Placemark".equals(tag) && inPlacemark) {
                     if (polygons != null && !polygons.isEmpty()) {
                         index++;
+                        String safeName = name == null ? ("zone-" + index) : name;
+                        String baseKey = zoneType + "|" + safeName;
+                        int dup = nameCounts.getOrDefault(baseKey, 0) + 1;
+                        nameCounts.put(baseKey, dup);
+                        String stableId = "hk-cad-" + sha256Hex((baseKey + "#" + dup).getBytes(StandardCharsets.UTF_8)).substring(0, 12);
                         zones.add(new RfzZone(
-                                "hk-rfz-" + index,
+                                stableId,
                                 name,
                                 zoneType,
                                 desc,

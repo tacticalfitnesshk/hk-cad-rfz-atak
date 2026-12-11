@@ -14,6 +14,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import com.atak.plugins.impl.PluginLayoutInflater;
+import com.atakmap.android.geofence.data.GeoFence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +26,8 @@ import com.atakmap.android.hkcadrfz.plugin.map.RfzMapController;
 import com.atakmap.android.hkcadrfz.plugin.model.RfzZone;
 
 /**
- * Controls the HK CAD RFZ side panel UI inside ATAK.
+ * Controls the HK CAD RFZ side panel UI inside ATAK, including bulk and per-zone
+ * native ATAK GeoFence toggles.
  */
 public final class RfzPaneController {
 
@@ -39,15 +41,21 @@ public final class RfzPaneController {
     private final Button btnToggleAz;
     private final Button btnFitHk;
     private final Button btnRefresh;
+    private final Button btnGeofenceAll;
+    private final Button btnGfTrigger;
+    private final Button btnGfMonitor;
     private final LinearLayout cardSelected;
     private final TextView tvSelectedName;
     private final TextView tvSelectedMeta;
+    private final Button btnSelectedGeofence;
+    private final Button btnSelectedGfSettings;
     private final EditText etSearch;
     private final ListView lvZones;
 
     private final List<RfzZone> allZones = new ArrayList<>();
     private final List<RfzZone> filteredZones = new ArrayList<>();
     private final ArrayAdapter<RfzZone> adapter;
+    private RfzZone selectedZone;
 
     public RfzPaneController(
             Context pluginContext,
@@ -63,9 +71,14 @@ public final class RfzPaneController {
         btnToggleAz = rootView.findViewById(R.id.btn_toggle_az);
         btnFitHk = rootView.findViewById(R.id.btn_fit_hk);
         btnRefresh = rootView.findViewById(R.id.btn_refresh);
+        btnGeofenceAll = rootView.findViewById(R.id.btn_geofence_all);
+        btnGfTrigger = rootView.findViewById(R.id.btn_gf_trigger);
+        btnGfMonitor = rootView.findViewById(R.id.btn_gf_monitor);
         cardSelected = rootView.findViewById(R.id.card_selected);
         tvSelectedName = rootView.findViewById(R.id.tv_selected_name);
         tvSelectedMeta = rootView.findViewById(R.id.tv_selected_meta);
+        btnSelectedGeofence = rootView.findViewById(R.id.btn_selected_geofence);
+        btnSelectedGfSettings = rootView.findViewById(R.id.btn_selected_gf_settings);
         etSearch = rootView.findViewById(R.id.et_search);
         lvZones = rootView.findViewById(R.id.lv_zones);
 
@@ -77,8 +90,14 @@ public final class RfzPaneController {
                 TextView t1 = row.findViewById(android.R.id.text1);
                 TextView t2 = row.findViewById(android.R.id.text2);
                 if (zone != null) {
-                    t1.setText((zone.isAz() ? "[AZ] " : "[RFZ] ") + zone.name);
-                    t1.setTextColor(zone.isAz() ? Color.parseColor("#FFB74D") : Color.parseColor("#FFFFFF"));
+                    boolean gfArmed = mapController.isZoneGeofenced(zone.id);
+                    String prefix = (zone.isAz() ? "[AZ] " : "[RFZ] ") + (gfArmed ? "[GF] " : "");
+                    t1.setText(prefix + zone.name);
+                    if (gfArmed) {
+                        t1.setTextColor(Color.parseColor("#FF8A80"));
+                    } else {
+                        t1.setTextColor(zone.isAz() ? Color.parseColor("#FFB74D") : Color.parseColor("#FFFFFF"));
+                    }
                     t1.setTextSize(13f);
                     String sub = !zone.effectiveDateTime.isEmpty() ? zone.effectiveDateTime : zone.authority;
                     t2.setText(sub);
@@ -123,13 +142,45 @@ public final class RfzPaneController {
             });
         });
 
+        btnGeofenceAll.setOnClickListener(v -> {
+            boolean next = !mapController.isAllRfzGeofenced();
+            mapController.setAllRfzGeofenced(next);
+            updateGeofenceControls();
+        });
+
+        btnGfTrigger.setOnClickListener(v -> {
+            mapController.cycleTrigger();
+            updateGeofenceControls();
+        });
+
+        btnGfMonitor.setOnClickListener(v -> {
+            mapController.cycleMonitoredTypes();
+            updateGeofenceControls();
+        });
+
+        btnSelectedGeofence.setOnClickListener(v -> {
+            if (selectedZone == null) return;
+            boolean next = !mapController.isZoneGeofenced(selectedZone.id);
+            mapController.setZoneGeofenced(selectedZone, next);
+            updateGeofenceControls();
+        });
+
+        btnSelectedGfSettings.setOnClickListener(v -> {
+            if (selectedZone != null) {
+                mapController.openNativeGeofenceDialog(selectedZone);
+            }
+        });
+
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { applyFilter(); }
             @Override public void afterTextChanged(Editable s) {}
         });
 
+        mapController.setGeofenceStateListener(this::updateGeofenceControls);
+
         updateToggleButtons();
+        updateGeofenceControls();
         if (repository.getLatestResult() != null) {
             onSyncResult(repository.getLatestResult());
         }
@@ -149,13 +200,16 @@ public final class RfzPaneController {
         allZones.addAll(result.zones);
         applyFilter();
         mapController.renderZones(result.zones);
+        updateGeofenceControls();
     }
 
     public void showSelectedZone(RfzZone zone) {
         if (zone == null) return;
+        selectedZone = zone;
         cardSelected.setVisibility(View.VISIBLE);
         tvSelectedName.setText((zone.isAz() ? "[AZ] " : "[RFZ] ") + zone.name);
         tvSelectedMeta.setText(zone.description);
+        updateSelectedZoneGeofenceButton();
     }
 
     private void applyFilter() {
@@ -182,7 +236,40 @@ public final class RfzPaneController {
         btnToggleAz.setBackgroundColor(Color.parseColor(azOn ? "#B26A00" : "#334155"));
     }
 
+    private void updateGeofenceControls() {
+        int active = mapController.getActiveGeofenceZoneCount();
+        boolean allOn = mapController.isAllRfzGeofenced();
+        if (allOn) {
+            btnGeofenceAll.setText("Geofence RFZ: ON (" + active + ")");
+            btnGeofenceAll.setBackgroundColor(Color.parseColor("#D81B60"));
+        } else if (active > 0) {
+            btnGeofenceAll.setText("Geofence RFZ: " + active + " ON");
+            btnGeofenceAll.setBackgroundColor(Color.parseColor("#AD1457"));
+        } else {
+            btnGeofenceAll.setText("Geofence RFZ: OFF");
+            btnGeofenceAll.setBackgroundColor(Color.parseColor("#334155"));
+        }
+
+        GeoFence.Trigger trig = mapController.getGeofenceTrigger();
+        btnGfTrigger.setText("Trig: " + trig.name());
+
+        GeoFence.MonitoredTypes mon = mapController.getMonitoredTypes();
+        String monLabel = mon == GeoFence.MonitoredTypes.TAKUsers ? "TAK" : mon.name();
+        btnGfMonitor.setText("Watch: " + monLabel);
+
+        updateSelectedZoneGeofenceButton();
+        adapter.notifyDataSetChanged();
+    }
+
+    private void updateSelectedZoneGeofenceButton() {
+        if (selectedZone == null) return;
+        boolean armed = mapController.isZoneGeofenced(selectedZone.id);
+        btnSelectedGeofence.setText(armed ? "Zone Geofence: ON" : "Zone Geofence: OFF");
+        btnSelectedGeofence.setBackgroundColor(Color.parseColor(armed ? "#D81B60" : "#334155"));
+    }
+
     public void dispose() {
+        mapController.setGeofenceStateListener(null);
         allZones.clear();
         filteredZones.clear();
     }
