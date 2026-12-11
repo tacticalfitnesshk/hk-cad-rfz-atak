@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="GoogleAppIndexingWarning">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -7,9 +9,9 @@
     <application
         android:allowBackup="false"
         android:description="@string/app_desc"
-        android:extractNativeLibs="true"
         android:icon="@drawable/ic_rfz"
-        android:label="@string/app_name">
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
 
         <meta-data
             android:name="plugin-api"
@@ -18,10 +20,10 @@
             android:name="app_desc"
             android:value="@string/app_desc" />
 
-        <!-- Required discovery activity for ATAK plugin loader -->
         <activity
             android:name="com.atakmap.app.component"
-            android:exported="true">
+            android:exported="true"
+            tools:ignore="MissingClass">
             <intent-filter android:label="@string/app_name">
                 <action android:name="com.atakmap.app.component" />
             </intent-filter>

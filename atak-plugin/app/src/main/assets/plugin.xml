@@ -2,6 +2,6 @@
 <plugin>
     <extension
         type="gov.tak.api.plugin.IPlugin"
-        impl="hk.cad.rfz.atak.plugin.RfzPluginLifecycle"
+        impl="com.atakmap.android.hkcadrfz.plugin.RfzPlugin"
         singleton="true" />
 </plugin>

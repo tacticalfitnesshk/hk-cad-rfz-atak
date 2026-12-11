@@ -1,127 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
+    android:background="#12161C"
+    android:orientation="vertical"
     android:padding="12dp">
 
+    <!-- Header row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
 
         <TextView
             android:id="@+id/tv_title"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/panel_title"
+            android:layout_weight="1"
+            android:text="HK CAD Drone RFZ"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:paddingBottom="8dp" />
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/tv_zone_badge"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/label_status"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp" />
+            android:background="#2A1B1E"
+            android:paddingLeft="8dp"
+            android:paddingTop="3dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="3dp"
+            android:text="0 zones"
+            android:textColor="#FF6B6B"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Initializing..."
-            android:textColor="#4CAF50"
-            android:textSize="14sp"
-            android:paddingBottom="8dp" />
+    <TextView
+        android:id="@+id/tv_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="8dp"
+        android:text="Syncing from GitHub..."
+        android:textColor="#8BC34A"
+        android:textSize="12sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/label_cad_date"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp" />
+    <!-- Toggle & action controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
 
-        <TextView
-            android:id="@+id/tv_cad_date"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="--"
+        <Button
+            android:id="@+id/btn_toggle_rfz"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="#B71C1C"
+            android:text="RFZ: ON"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:paddingBottom="8dp" />
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/label_zones"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tv_zones"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="RFZ: -- | AZ: --"
+        <Button
+            android:id="@+id/btn_toggle_az"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="#B26A00"
+            android:text="AZ: ON"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:paddingBottom="8dp" />
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/label_last_sync"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tv_last_sync"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Never"
+        <Button
+            android:id="@+id/btn_fit_hk"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="#1E293B"
+            android:text="Fit HK"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:paddingBottom="12dp" />
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/btn_refresh"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_refresh"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/label_feed_url"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp" />
-
-        <EditText
-            android:id="@+id/et_feed_url"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="textUri"
-            android:singleLine="true"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:background="#0F766E"
+            android:text="Refresh"
             android:textColor="#FFFFFF"
-            android:textColorHint="#888888"
-            android:textSize="12sp" />
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-        <Button
-            android:id="@+id/btn_reset_url"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_reset_url"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
+    <!-- Selected zone detail box -->
+    <LinearLayout
+        android:id="@+id/card_selected"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="#1B232E"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:visibility="gone">
 
         <TextView
+            android:id="@+id/tv_selected_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/hint_overlay"
-            android:textColor="#CCCCCC"
-            android:textSize="12sp" />
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/tv_selected_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:textColor="#CBD5E1"
+            android:textSize="12sp" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- Search filter -->
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_marginBottom="6dp"
+        android:background="#1B232E"
+        android:hint="Search HK RFZ zones (e.g. Airport, Harbour, Kai Tak)..."
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#94A3B8"
+        android:textSize="13sp" />
+
+    <!-- Scrollable zone list -->
+    <ListView
+        android:id="@+id/lv_zones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#263140"
+        android:dividerHeight="1dp" />
+
+    <TextView
+        android:id="@+id/tv_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="6dp"
+        android:text="Source: CAD eSUA via github.com/tacticalfitnesshk/hk-cad-rfz-atak"
+        android:textColor="#64748B"
+        android:textSize="10sp" />
+
+</LinearLayout>
