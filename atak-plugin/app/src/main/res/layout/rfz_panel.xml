@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingBottom="6dp">
+        android:paddingBottom="4dp">
 
         <TextView
             android:id="@+id/tv_title"
@@ -33,22 +33,23 @@
             android:paddingTop="3dp"
             android:paddingRight="8dp"
             android:paddingBottom="3dp"
-            android:text="0 zones"
+            android:text="0 RFZ"
             android:textColor="#FF6B6B"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Latest RFZ sync date -->
     <TextView
         android:id="@+id/tv_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="8dp"
-        android:text="Syncing from GitHub..."
+        android:paddingBottom="10dp"
+        android:text="Latest RFZ Sync: --"
         android:textColor="#8BC34A"
         android:textSize="12sp" />
 
-    <!-- Layer & refresh controls -->
+    <!-- Primary RFZ & GeoFence toggle row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -58,8 +59,8 @@
         <Button
             android:id="@+id/btn_toggle_rfz"
             android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="#B71C1C"
             android:text="RFZ: ON"
@@ -68,41 +69,18 @@
             android:textStyle="bold" />
 
         <Button
-            android:id="@+id/btn_toggle_az"
+            android:id="@+id/btn_geofence_all"
             android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="#B26A00"
-            android:text="AZ: ON"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btn_fit_hk"
-            android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="#1E293B"
-            android:text="Fit HK"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btn_refresh"
-            android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_weight="1"
-            android:background="#0F766E"
-            android:text="Refresh"
+            android:layout_height="38dp"
+            android:layout_weight="1.8"
+            android:background="#334155"
+            android:text="Geofence RFZ: OFF"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Native ATAK GeoFence bulk toggle & config row -->
+    <!-- GeoFence trigger & monitored filter row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -110,22 +88,10 @@
         android:paddingBottom="8dp">
 
         <Button
-            android:id="@+id/btn_geofence_all"
-            android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1.8"
-            android:background="#334155"
-            android:text="Geofence RFZ: OFF"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <Button
             android:id="@+id/btn_gf_trigger"
             android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="#1E293B"
             android:text="Trig: Entry"
@@ -135,7 +101,7 @@
         <Button
             android:id="@+id/btn_gf_monitor"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="34dp"
             android:layout_weight="1"
             android:background="#1E293B"
             android:text="Watch: All"

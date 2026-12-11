@@ -32,15 +32,11 @@ import com.atakmap.android.hkcadrfz.plugin.model.RfzZone;
 public final class RfzPaneController {
 
     private final View rootView;
-    private final RfzRepository repository;
     private final RfzMapController mapController;
 
     private final TextView tvZoneBadge;
     private final TextView tvStatus;
     private final Button btnToggleRfz;
-    private final Button btnToggleAz;
-    private final Button btnFitHk;
-    private final Button btnRefresh;
     private final Button btnGeofenceAll;
     private final Button btnGfTrigger;
     private final Button btnGfMonitor;
@@ -61,16 +57,12 @@ public final class RfzPaneController {
             Context pluginContext,
             RfzRepository repository,
             RfzMapController mapController) {
-        this.repository = repository;
         this.mapController = mapController;
         this.rootView = PluginLayoutInflater.inflate(pluginContext, R.layout.rfz_panel, null);
 
         tvZoneBadge = rootView.findViewById(R.id.tv_zone_badge);
         tvStatus = rootView.findViewById(R.id.tv_status);
         btnToggleRfz = rootView.findViewById(R.id.btn_toggle_rfz);
-        btnToggleAz = rootView.findViewById(R.id.btn_toggle_az);
-        btnFitHk = rootView.findViewById(R.id.btn_fit_hk);
-        btnRefresh = rootView.findViewById(R.id.btn_refresh);
         btnGeofenceAll = rootView.findViewById(R.id.btn_geofence_all);
         btnGfTrigger = rootView.findViewById(R.id.btn_gf_trigger);
         btnGfMonitor = rootView.findViewById(R.id.btn_gf_monitor);
@@ -124,24 +116,6 @@ public final class RfzPaneController {
             updateToggleButtons();
         });
 
-        btnToggleAz.setOnClickListener(v -> {
-            boolean next = !mapController.isAzVisible();
-            mapController.setAzVisible(next);
-            updateToggleButtons();
-        });
-
-        btnFitHk.setOnClickListener(v -> mapController.zoomToHongKong());
-
-        btnRefresh.setOnClickListener(v -> {
-            btnRefresh.setEnabled(false);
-            tvStatus.setText("Refreshing from GitHub...");
-            tvStatus.setTextColor(Color.parseColor("#FFC107"));
-            repository.loadCachedAndSync(true, result -> {
-                btnRefresh.setEnabled(true);
-                onSyncResult(result);
-            });
-        });
-
         btnGeofenceAll.setOnClickListener(v -> {
             boolean next = !mapController.isAllRfzGeofenced();
             mapController.setAllRfzGeofenced(next);
@@ -192,9 +166,18 @@ public final class RfzPaneController {
 
     public void onSyncResult(RfzRepository.SyncResult result) {
         if (result == null) return;
-        tvZoneBadge.setText("RFZ: " + result.rfzCount + " | AZ: " + result.azCount);
-        tvStatus.setText(result.message);
-        tvStatus.setTextColor(result.ok ? Color.parseColor("#8BC34A") : Color.parseColor("#FF6B6B"));
+        tvZoneBadge.setText(result.rfzCount + " RFZ");
+
+        String dateLabel = (result.cadDateHkt != null && !result.cadDateHkt.isEmpty())
+                ? result.cadDateHkt
+                : "--";
+        if (result.ok) {
+            tvStatus.setText("Latest RFZ Sync: " + dateLabel);
+            tvStatus.setTextColor(Color.parseColor("#8BC34A"));
+        } else {
+            tvStatus.setText("Latest RFZ Sync: " + dateLabel + " (offline cache)");
+            tvStatus.setTextColor(Color.parseColor("#FFB74D"));
+        }
 
         allZones.clear();
         allZones.addAll(result.zones);
@@ -230,10 +213,6 @@ public final class RfzPaneController {
         boolean rfzOn = mapController.isRfzVisible();
         btnToggleRfz.setText(rfzOn ? "RFZ: ON" : "RFZ: OFF");
         btnToggleRfz.setBackgroundColor(Color.parseColor(rfzOn ? "#B71C1C" : "#334155"));
-
-        boolean azOn = mapController.isAzVisible();
-        btnToggleAz.setText(azOn ? "AZ: ON" : "AZ: OFF");
-        btnToggleAz.setBackgroundColor(Color.parseColor(azOn ? "#B26A00" : "#334155"));
     }
 
     private void updateGeofenceControls() {
