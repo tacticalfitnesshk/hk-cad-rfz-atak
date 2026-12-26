@@ -1,22 +1,22 @@
 {
   "source": "Hong Kong CAD eSUA Drone Map",
   "source_api": "https://esua.cad.gov.hk/web/droneMap/getData",
-  "cad_date_hkt": "2026-12-26",
-  "cad_zip_name": "20261226_03.zip",
-  "updated_at_hkt": "2026-12-26T06:27:30+08:00",
-  "updated_at_utc": "2026-12-25T22:27:30Z",
+  "cad_date_hkt": "2026-12-27",
+  "cad_zip_name": "20261227_03.zip",
+  "updated_at_hkt": "2026-12-27T06:20:21+08:00",
+  "updated_at_utc": "2026-12-26T22:20:21Z",
   "rfz_count": 294,
   "az_count": 0,
   "total_zones": 294,
   "kml_bytes": 2981402,
-  "kmz_bytes": 975943,
-  "kml_sha256": "5be4844c7f03ebfc5715d522bde8a517af78456cb840d3d8b4b4a0caa927b71c",
-  "kmz_sha256": "ff07990f3d714f9dff189f0af7fb09b21db06ab8d03d1cd89b4be3d53f121f97",
+  "kmz_bytes": 975934,
+  "kml_sha256": "357e5e5d1b782f8beb1454b5619a6f5052c6d29d0b1c6e240de965e1c11fa87f",
+  "kmz_sha256": "7e089d1f7769a79998ea6b51e8e587f3c7ac839bcc6112d911a909e1e7e933b3",
   "permanent_urls": {
     "kmz": "https://raw.githubusercontent.com/tacticalfitnesshk/hk-cad-rfz-atak/main/latest/HK_RFZ_Latest.kmz",
     "kml": "https://raw.githubusercontent.com/tacticalfitnesshk/hk-cad-rfz-atak/main/latest/HK_RFZ_Latest.kml",
     "status": "https://raw.githubusercontent.com/tacticalfitnesshk/hk-cad-rfz-atak/main/latest/status.json"
   },
-  "archive_file": "archive/2026-12-26_HK_RFZ.kml",
+  "archive_file": "archive/2026-12-27_HK_RFZ.kml",
   "pruned_archives": []
 }
